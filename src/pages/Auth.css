@@ -1,0 +1,83 @@
+:root {
+    --neon: #00e5ff;
+    --dark-bg: #010a0f;
+    --speed: 0.7s;
+}
+
+.auth-body {
+    background: #000;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    overflow: hidden;
+}
+
+.auth-card {
+    position: relative;
+    width: 1000px;
+    height: 550px;
+    background: var(--dark-bg);
+    border: 2px solid rgba(0, 229, 255, 0.3);
+    box-shadow: 0 0 40px rgba(0, 229, 255, 0.2);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.curtain {
+    position: absolute;
+    top: 0; left: 0; width: 50%; height: 100%;
+    background: linear-gradient(135deg, #008ba3, var(--neon));
+    z-index: 200;
+    clip-path: polygon(0 0, 100% 0, 75% 100%, 0% 100%);
+    transition: all var(--speed) cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.auth-card.covering .curtain {
+    width: 100% !important;
+    left: 0 !important;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%) !important;
+}
+
+.auth-card.active .curtain {
+    left: 50%;
+    clip-path: polygon(25% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.form-content {
+    position: absolute;
+    top: 0; width: 50%; height: 100%;
+    padding: 60px 80px; display: flex; flex-direction: column; justify-content: center;
+    color: white; transition: 0.3s;
+}
+
+.login-side { right: 0; opacity: 1; }
+.signup-side { left: 0; opacity: 0; visibility: hidden; }
+
+.auth-card.active .login-side { opacity: 0; visibility: hidden; }
+.auth-card.active .signup-side { opacity: 1; visibility: visible; }
+
+.welcome-layer {
+    position: absolute; width: 100%; height: 100%;
+    z-index: 210; pointer-events: none; color: white; display: flex;
+}
+.w-box {
+    position: absolute; width: 50%; height: 100%;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; transition: 0.5s;
+}
+.w-login { left: 0; opacity: 1; }
+.w-signup { right: 0; opacity: 0; }
+
+.auth-card.active .w-login { opacity: 0; }
+.auth-card.active .w-signup { opacity: 1; }
+
+.cyan-tag { color: var(--neon); font-size: 0.8rem; font-weight: bold; text-transform: uppercase; margin-bottom: 5px; display: block; text-align: left;}
+.input-under { border-bottom: 2px solid rgba(255,255,255,0.3); margin-bottom: 30px; display: flex; align-items: center; }
+.input-under input { background: transparent; border: none; color: white; width: 100%; padding: 10px 0; outline: none; }
+.input-under i { color: var(--neon); margin-left: 10px;}
+.btn-neon { background: linear-gradient(to right, #00d2ff, #3a7bd5); border: none; color: white; padding: 14px; border-radius: 40px; font-weight: bold; width: 100%; transition: 0.3s; box-shadow: 0 5px 15px rgba(0, 229, 255, 0.2); margin-top: 10px;}
+.btn-neon:hover { transform: translateY(-2px); box-shadow: 0 8px 25px var(--neon); }
+.toggle-link { color: var(--neon); cursor: pointer; text-decoration: underline; font-weight: bold; }
